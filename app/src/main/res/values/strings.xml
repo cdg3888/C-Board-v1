@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">C-Board</string>
+    <string name="keyboard_name">C-Board Keyboard</string>
+    <string name="title_activity_settings">C-Board Settings</string>
+    
+    <!-- Settings -->
+    <string name="pref_header_appearance">Appearance</string>
+    <string name="pref_title_theme">Keyboard Theme</string>
+    <string name="pref_title_shape">Key Shape</string>
+    <string name="pref_header_advanced">Advanced</string>
+    <string name="pref_title_vibration">Vibration on Keypress</string>
+    <string name="pref_title_sound">Sound on Keypress</string>
+
+    <!-- About Section -->
+    <string name="about_title">Acerca de C-Board</string>
+    <string name="about_developer">CDG Apps</string>
+    <string name="about_description">Sin anuncios, sin telemetría ni analytics. Servicios de Google excluidos.</string>
+    <string name="about_instagram">Instagram: dav_crisg</string>
+    <string name="export_clipboard">Exportar historial (.txt)</string>
+    <string name="export_success">Historial exportado a: %s</string>
+</resources>
