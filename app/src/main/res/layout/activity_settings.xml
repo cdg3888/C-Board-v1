@@ -39,6 +39,21 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="2. Select C-Board"
+        android:layout_marginBottom="16dp" />
+
+    <androidx.appcompat.widget.SwitchCompat
+        android:id="@+id/switch_floating_mode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/pref_title_floating"
+        android:layout_marginBottom="8dp" />
+
+    <Button
+        android:id="@+id/btn_select_bg_image"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/pref_title_bg_image"
         android:layout_marginBottom="32dp" />
 
     <View

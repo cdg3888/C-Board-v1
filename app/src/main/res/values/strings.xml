@@ -18,4 +18,7 @@
     <string name="about_instagram">Instagram: dav_crisg</string>
     <string name="export_clipboard">Exportar historial (.txt)</string>
     <string name="export_success">Historial exportado a: %s</string>
+    <string name="pref_title_floating">Modo Flotante (PIP)</string>
+    <string name="pref_summary_floating">Permite mover el teclado libremente por la pantalla</string>
+    <string name="pref_title_bg_image">Imagen de fondo personalizada</string>
 </resources>

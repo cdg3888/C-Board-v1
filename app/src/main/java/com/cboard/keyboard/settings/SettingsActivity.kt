@@ -21,6 +21,18 @@ class SettingsActivity : AppCompatActivity() {
         setContentView(binding.root)
         
         clipboardManager = ClipboardHistoryManager(this)
+        val themeManager = com.cboard.keyboard.utils.ThemeManager(this)
+
+        binding.switchFloatingMode.isChecked = themeManager.isFloatingModeEnabled()
+        binding.switchFloatingMode.setOnCheckedChangeListener { _, isChecked ->
+            themeManager.setFloatingMode(isChecked)
+            Toast.makeText(this, "Modo flotante ${if (isChecked) "activado" else "desactivado"}", Toast.LENGTH_SHORT).show()
+        }
+
+        binding.btnSelectBgImage.setOnClickListener {
+            // In a real app, this would open an image picker
+            Toast.makeText(this, "Selecciona una imagen de tu galería (Simulado)", Toast.LENGTH_SHORT).show()
+        }
 
         binding.btnEnableKeyboard.setOnClickListener {
             val intent = Intent(Settings.ACTION_INPUT_METHOD_SETTINGS)

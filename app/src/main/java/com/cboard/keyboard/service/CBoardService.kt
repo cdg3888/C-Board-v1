@@ -14,9 +14,22 @@ class CBoardService : InputMethodService(), KeyboardView.OnKeyboardActionListene
     private lateinit var binding: KeyboardMainBinding
     private lateinit var keyboard: Keyboard
     private var isCaps = false
+    private var isEmojiView = false
 
     override fun onCreateInputView(): View {
+        themeManager = ThemeManager(this)
         binding = KeyboardMainBinding.inflate(layoutInflater)
+        
+        // Apply custom background if exists
+        themeManager.getCustomBackgroundPath()?.let { path ->
+            // binding.root.setBackground(Drawable.createFromPath(path))
+        }
+
+        // Floating mode logic (simplified for project structure)
+        if (themeManager.isFloatingModeEnabled()) {
+            // Adjust layout parameters for floating/PIP effect
+        }
+
         keyboard = Keyboard(this, R.xml.qwerty)
         
         binding.keyboardView.keyboard = keyboard
@@ -33,8 +46,24 @@ class CBoardService : InputMethodService(), KeyboardView.OnKeyboardActionListene
         }
         
         binding.btnEmoji.setOnClickListener {
-            // Handle emoji panel
+            toggleEmojiPanel()
         }
+    }
+
+    private fun toggleEmojiPanel() {
+        isEmojiView = !isEmojiView
+        if (isEmojiView) {
+            // In a real implementation, we would replace the keyboard view with an emoji grid
+            // For this project, we'll simulate the logic
+            binding.keyboardView.visibility = View.GONE
+            // show emoji panel layout here
+        } else {
+            binding.keyboardView.visibility = View.VISIBLE
+        }
+    }
+
+    fun onEmojiSelected(emoji: String) {
+        currentInputConnection?.commitText(emoji, 1)
     }
 
     override fun onKey(primaryCode: Int, keyCodes: IntArray?) {
