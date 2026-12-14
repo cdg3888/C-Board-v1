@@ -4,6 +4,7 @@ import android.content.Context
 import android.inputmethodservice.InputMethodService
 import android.inputmethodservice.Keyboard
 import android.inputmethodservice.KeyboardView
+import android.view.ContextThemeWrapper
 import android.view.KeyEvent
 import android.view.View
 import com.cboard.keyboard.R
@@ -18,8 +19,11 @@ class CBoardService : InputMethodService(), KeyboardView.OnKeyboardActionListene
     private var isEmojiView = false
 
     override fun onCreateInputView(): View {
+        val themedContext = ContextThemeWrapper(this, R.style.Theme_CBoard)
+        val themedInflater = layoutInflater.cloneInContext(themedContext)
+
         themeManager = ThemeManager(this)
-        binding = KeyboardMainBinding.inflate(layoutInflater)
+        binding = KeyboardMainBinding.inflate(themedInflater)
         
         // Apply custom background if exists
         themeManager.getCustomBackgroundPath()?.let { _ ->
@@ -31,7 +35,7 @@ class CBoardService : InputMethodService(), KeyboardView.OnKeyboardActionListene
             // Adjust layout parameters for floating/PIP effect
         }
 
-        keyboard = Keyboard(this, R.xml.qwerty)
+        keyboard = Keyboard(themedContext, R.xml.qwerty)
         
         binding.keyboardView.keyboard = keyboard
         binding.keyboardView.setOnKeyboardActionListener(this)
