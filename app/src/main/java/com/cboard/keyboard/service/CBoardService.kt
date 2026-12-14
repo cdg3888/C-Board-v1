@@ -1,11 +1,11 @@
 package com.cboard.keyboard.service
 
+import android.content.Context
 import android.inputmethodservice.InputMethodService
 import android.inputmethodservice.Keyboard
 import android.inputmethodservice.KeyboardView
 import android.view.KeyEvent
 import android.view.View
-import android.view.inputmethod.EditorInfo
 import com.cboard.keyboard.R
 import com.cboard.keyboard.databinding.KeyboardMainBinding
 
@@ -13,6 +13,7 @@ class CBoardService : InputMethodService(), KeyboardView.OnKeyboardActionListene
 
     private lateinit var binding: KeyboardMainBinding
     private lateinit var keyboard: Keyboard
+    private lateinit var themeManager: ThemeManager
     private var isCaps = false
     private var isEmojiView = false
 
@@ -21,7 +22,7 @@ class CBoardService : InputMethodService(), KeyboardView.OnKeyboardActionListene
         binding = KeyboardMainBinding.inflate(layoutInflater)
         
         // Apply custom background if exists
-        themeManager.getCustomBackgroundPath()?.let { path ->
+        themeManager.getCustomBackgroundPath()?.let { _ ->
             // binding.root.setBackground(Drawable.createFromPath(path))
         }
 
@@ -100,4 +101,11 @@ class CBoardService : InputMethodService(), KeyboardView.OnKeyboardActionListene
     override fun swipeRight() {}
     override fun swipeDown() {}
     override fun swipeUp() {}
+
+    // Clase auxiliar incluida para evitar errores si no existe ThemeManager.kt en el proyecto
+    private class ThemeManager(private val context: Context) {
+        private val prefs = context.getSharedPreferences("cboard_prefs", Context.MODE_PRIVATE)
+        fun getCustomBackgroundPath(): String? = prefs.getString("bg_path", null)
+        fun isFloatingModeEnabled(): Boolean = prefs.getBoolean("floating_mode", false)
+    }
 }
